@@ -11,12 +11,13 @@ config_version=5
 [application]
 
 config/name="mystic_wood"
-run/main_scene="res://scenes/world.tscn"
+run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 
 [autoload]
 
 global="*res://scripts/global.gd"
+GlobalUI="*res://scenes/global_ui.tscn"
 
 [display]
 

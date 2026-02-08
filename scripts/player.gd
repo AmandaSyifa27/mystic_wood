@@ -44,6 +44,14 @@ func _physics_process(delta):
 # DARI GPT
 	
 func player_movement(delta):
+#	TEMP ERROR BACK_ATTACK
+	#if is_attacking:
+		#velocity = Vector2.ZERO
+		#move_and_slide()
+		#return
+#	TEMP ERROR BACK_ATTACK
+
+	
 	if Input.is_action_pressed("ui_right"):
 		current_dir = "right"
 		play_anim(1)
@@ -147,11 +155,35 @@ func attack():
 			$AnimatedSprite2D.play("back_attack")
 			$deal_attack_timer.start()
 			
+#TEMPPPPPPPPPPPP BACK ATTACK ERROR
+#var is_attacking = false
+#func attack():
+	#if Input.is_action_just_pressed("attack") and not is_attacking:
+		#is_attacking = true
+		#global.player_current_attack = true
+		#attack_ip = true
+#
+		#match current_dir:
+			#"right":
+				#$AnimatedSprite2D.flip_h = false
+				#$AnimatedSprite2D.play("side_attack")
+			#"left":
+				#$AnimatedSprite2D.flip_h = true
+				#$AnimatedSprite2D.play("side_attack")
+			#"down":
+				#$AnimatedSprite2D.play("front_attack")
+			#"up":
+				#$AnimatedSprite2D.play("back_attack")
+#
+		#$deal_attack_timer.start()
+
 
 func _on_deal_attack_timer_timeout():
 	$deal_attack_timer.stop()
 	global.player_current_attack = false
 	attack_ip = false
+#	TEMP ERROR BACK_ATTACK
+	#is_attacking = false
 
 
 #func current_camera():
@@ -201,5 +233,6 @@ func _on_regin_timer_timeout():
 #TAMBAHAN GPT
 func _on_animated_sprite_2d_animation_finished():
 	if $AnimatedSprite2D.animation == "death":
-		get_tree().reload_current_scene()
+		get_tree().change_scene_to_file("res://scenes/menu.tscn")
+		#get_tree().reload_current_scene()
 		global.reset_game()

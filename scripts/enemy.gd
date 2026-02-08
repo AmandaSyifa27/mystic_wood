@@ -7,6 +7,7 @@ var player = null
 var health = 100
 var player_innatack_zone = false
 var can_take_damage =  true
+#var stunned = false
 
 #DARI GPT
 func _ready():
@@ -35,6 +36,11 @@ func _ready():
 func _physics_process(delta):
 	deal_with_damage()
 	update_health()
+	
+	#if stunned:
+		#velocity = Vector2.ZERO
+		#move_and_slide()
+		#return
 
 	if player_chase and player:
 		var direction = (player.global_position - global_position).normalized()
@@ -79,12 +85,21 @@ func deal_with_damage():
 			$take_damage_cooldown.start()
 			can_take_damage = false
 			print("slime health = ", health)
+#			biar ga nempel (back_attack)
+			#stunned = true
+			#player_chase = false
+			#velocity = Vector2.ZERO
+#			biar ga nempel (back_attack)
 			if health <= 0:
 				self.queue_free()
 
 
 func _on_take_damage_cooldown_timeout():
 	can_take_damage = true
+#	biar ga nempel (back_attack)
+	#stunned = false
+	#player_chase = true
+	
 	
 func update_health():
 	var healthbar = $healthbar

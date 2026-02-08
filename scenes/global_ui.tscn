@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://dalnbrt2eac4e"]
+
+[ext_resource type="Script" path="res://scripts/global_ui.gd" id="1_1p6y2"]
+[ext_resource type="Texture2D" uid="uid://chyrugom1apnj" path="res://art/button/ui/quit1.PNG" id="2_cnstb"]
+[ext_resource type="Texture2D" uid="uid://dxhln26o12m3p" path="res://art/button/ui/quit2.PNG" id="3_dfg0i"]
+
+[node name="global_ui" type="CanvasLayer"]
+script = ExtResource("1_1p6y2")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="quit" type="TextureButton" parent="Control"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = -3.0
+offset_right = 4116.0
+offset_bottom = 2727.0
+scale = Vector2(0.04, 0.04)
+texture_normal = ExtResource("2_cnstb")
+texture_hover = ExtResource("3_dfg0i")
+
+[connection signal="pressed" from="Control/quit" to="." method="_on_quit_pressed"]

@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://cg6ph7fuoowqf"]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="1_p16nv"]
+[ext_resource type="Texture2D" uid="uid://cbini3b3vchf" path="res://art/button/ui/menu_bg.jpeg" id="2_1oxnr"]
+[ext_resource type="Texture2D" uid="uid://dnq2gadaufqc3" path="res://art/button/ui/start1.PNG" id="3_mn48l"]
+[ext_resource type="Texture2D" uid="uid://cb2cumepk0n06" path="res://art/button/ui/start2.PNG" id="4_rk5m7"]
+
+[node name="menu" type="Node2D"]
+script = ExtResource("1_p16nv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(579, 325.5)
+scale = Vector2(1.01399, 1.01565)
+texture = ExtResource("2_1oxnr")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 5.0
+offset_right = 1157.0
+offset_bottom = 652.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="start" type="TextureButton" parent="Control"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -436.5
+offset_top = -214.0
+offset_right = 3659.5
+offset_bottom = 2516.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.07, 0.07)
+texture_normal = ExtResource("3_mn48l")
+texture_hover = ExtResource("4_rk5m7")
+
+[connection signal="pressed" from="Control/start" to="." method="_on_start_pressed"]

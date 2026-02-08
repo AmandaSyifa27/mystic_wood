@@ -10,6 +10,8 @@ func _process(delta):
 		global.transition_scene = false
 		global.current_scene = "world"
 		get_tree().change_scene_to_file("res://scenes/world.tscn")
+	#if has_node("/root/GlobalUI"):
+		#get_node("/root/GlobalUI").visible = true
 	#change_scenes()
 	#pass
 

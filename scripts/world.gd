@@ -11,6 +11,8 @@ func _ready() -> void:
 	else:
 		$player.position.x = global.player_exit_cliffside_posx
 		$player.position.y = global.player_exit_cliffside_posy
+	if has_node("/root/GlobalUI"):
+		get_node("/root/GlobalUI").visible = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
@@ -43,3 +45,8 @@ func change_scene():
 			get_tree().change_scene_to_file("res://scenes/cliffside.tscn")
 			global.game_first_loadin = false
 			global.finish_changescenes()
+
+
+func _on_quit_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	#pass # Replace with function body.
